@@ -9,7 +9,7 @@
   <p><strong>Kiểm tra laptop cũ trên Windows, hoàn toàn offline.</strong><br>
   Không tài khoản. Không telemetry. Không upload.</p>
 
-  [English](README.md) · [Tải về](https://github.com/conqdat/lapcheck/releases/latest) · [Video demo](#demo) · [Quyền riêng tư](docs/PRIVACY.md)
+  [English](README.md) · [Tải về](https://github.com/conqdat/lapcheck/releases/latest) · [Hình ảnh](#preview) · [Quyền riêng tư](docs/PRIVACY.md)
 </div>
 
 ---
@@ -32,14 +32,6 @@ Viết bằng **Rust + Slint (pure Rust)**. Mọi thứ chạy cục bộ: khôn
 - **Portable** — một file thực thi; không cần cài đặt, không cần runtime hay thư mục tài nguyên riêng.
 - **Song ngữ Việt / English**, có giao diện sáng/tối.
 - **Che serial mặc định** — báo cáo không lộ serial trừ khi bạn chủ động tắt che.
-
-## Demo
-
-Hai video dọc 12 giây (1080×1920, 30 fps) có nhạc nền và sound effects gốc:
-
-| Tiếng Việt | English |
-|:---:|:---:|
-| [![Xem video tiếng Việt](docs/media/lapcheck-guide-cover-vi.jpg)](docs/media/lapcheck-guide-1080x1920-vi.mp4) | [![Watch the English demo](docs/media/lapcheck-guide-cover-en.jpg)](docs/media/lapcheck-guide-1080x1920-en.mp4) |
 
 ## Kiểm tra những gì?
 
@@ -84,7 +76,7 @@ Get-FileHash .\LapCheck-v0.1.0-windows-x64-portable.zip -Algorithm SHA256
 
 Chi tiết dòng dữ liệu: [docs/PRIVACY.md](docs/PRIVACY.md).
 
-## Ảnh chụp màn hình
+## Preview
 
 | Trang chính — sáng | Trang chính — tối |
 |---|---|
@@ -152,4 +144,4 @@ LapCheck là phần mềm tự do, phát hành theo [GNU General Public License 
 
 Xây dựng với [Slint](https://slint.dev/) theo tùy chọn mã nguồn mở GPLv3. Font [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) đi kèm theo SIL Open Font License 1.1. Xem [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Video và tài sản thương hiệu trong `docs/media/` và `docs/assets/` thuộc dự án. Remotion (dùng để tạo video) không nằm trong ứng dụng desktop LapCheck và có giấy phép riêng.
+Tài sản thương hiệu và ảnh chụp trong `docs/assets/` thuộc dự án.

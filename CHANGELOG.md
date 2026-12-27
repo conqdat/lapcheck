@@ -21,7 +21,7 @@ All notable changes to this project are documented here. The format is based on 
 - Export to PNG (1200×1600), TXT, and compact clipboard summary.
 - Serial masking on by default.
 - English and Vietnamese UI, light and dark themes, native window title and executable icon.
-- Portable Windows executable and LapCheck brand identity (new icon and bilingual guide videos).
+- Portable Windows executable and refreshed LapCheck brand identity.
 - English-first documentation, GPL-3.0-only license, CI and release workflows.
 
 ### Known limitations

@@ -593,5 +593,4 @@ LapCheck is licensed under **GPL-3.0-only**. This file records the third-party R
 
 - Slint crates (e.g. `slint`, `i-slint-core`, `i-slint-renderer-software`, `slint-build`) are used under the **GPL-3.0-only** option of their tri-license. See <https://slint.dev/pricing> for Slint licensing options.
 - The bundled Be Vietnam Pro fonts are licensed under the **SIL Open Font License 1.1**; the license text is included at [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt).
-- The demo videos in `docs/media/` were produced with Remotion. Remotion is a video-production tool, is not part of the LapCheck executable, and is governed by its own license: <https://www.remotion.dev/docs/license/faq>.
 - This inventory is generated from `cargo metadata --format-version 1 --locked`. Dependency versions are pinned in [`Cargo.lock`](Cargo.lock).

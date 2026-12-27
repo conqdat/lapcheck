@@ -14,7 +14,7 @@
   [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-0C8E78)](LICENSE)
   [![Windows 11 x64](https://img.shields.io/badge/platform-Windows%2011%20x64-142B27)](#requirements)
 
-  [**Download**](https://github.com/conqdat/lapcheck/releases/latest) · [Demo video](#demo) · [Privacy](docs/PRIVACY.md) · [Tiếng Việt](README.vi.md)
+  [**Download**](https://github.com/conqdat/lapcheck/releases/latest) · [Preview](#preview) · [Privacy](docs/PRIVACY.md) · [Tiếng Việt](README.vi.md)
 </div>
 
 ---
@@ -37,14 +37,6 @@ Built with Rust and Slint in pure Rust. Everything runs locally: the app does no
 - **Portable** — one executable; no installer and no separate runtime or assets folder.
 - **Bilingual UI** — English and Vietnamese, with light and dark themes.
 - **Serial masking on by default** — exports mask the serial unless you explicitly turn masking off.
-
-## Demo
-
-Two 12-second vertical guides (1080×1920, 30 fps) with original music and sound effects:
-
-| English | Tiếng Việt |
-|:---:|:---:|
-| [![Watch the English demo](docs/media/lapcheck-guide-cover-en.jpg)](docs/media/lapcheck-guide-1080x1920-en.mp4) | [![Xem video tiếng Việt](docs/media/lapcheck-guide-cover-vi.jpg)](docs/media/lapcheck-guide-1080x1920-vi.mp4) |
 
 ## What it checks
 
@@ -89,7 +81,7 @@ Get-FileHash .\LapCheck-v0.1.0-windows-x64-portable.zip -Algorithm SHA256
 
 Read [docs/PRIVACY.md](docs/PRIVACY.md) for the data-flow details.
 
-## Screenshots
+## Preview
 
 | Home — light | Home — dark |
 |---|---|
@@ -159,4 +151,4 @@ LapCheck is free software licensed under the [GNU General Public License v3.0 on
 
 LapCheck is built with [Slint](https://slint.dev/), used under its GPLv3 open-source option. The bundled [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) fonts are licensed under the SIL Open Font License 1.1. Third-party components and license notes are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-The demo videos and brand assets in `docs/media/` and `docs/assets/` are part of the project. Remotion, used to produce the videos, is not part of the LapCheck desktop executable and has its own license.
+The brand assets and screenshots in `docs/assets/` are part of the project.
