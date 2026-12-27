@@ -1,0 +1,29 @@
+# Rust build output
+/target/
+**/target/
+*.pdb
+*.ilk
+
+# Local tools and private working material
+/.tools/
+/phase*/
+/video/
+/branding/
+/GITHUB-LAUNCH-PLAN.md
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+Desktop.ini
+
+# Local logs and environment files
+*.log
+.env
+.env.*
+!.env.example
+
+# Generated report exports (use demo_report for synthetic samples)
+/lapcheck-demo-report*
+*.report

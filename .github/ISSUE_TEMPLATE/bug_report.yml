@@ -1,0 +1,72 @@
+name: Bug report
+description: Report a reproducible LapCheck problem.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy first:** do not include a real serial number, raw evidence, unredacted report, personal path, or another person's device data. Use synthetic data or mask identifiers.
+  - type: input
+    id: version
+    attributes:
+      label: LapCheck version
+      description: Release tag, e.g. v0.1.0
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and architecture
+      placeholder: Windows 11 24H2 x64
+    validations:
+      required: true
+  - type: dropdown
+    id: preset
+    attributes:
+      label: Check preset
+      options:
+        - Quick check
+        - Full check
+        - Custom modules
+        - App UI / report only
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: admin
+    attributes:
+      label: Ran as Administrator?
+      options:
+        - "No"
+        - "Yes"
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the module names and exact button/text where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: You can describe what happened. Do not paste raw serials or full reports.
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I have removed real serial numbers, personal data, raw evidence, and unredacted reports from this issue.
+          required: true

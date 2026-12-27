@@ -1,0 +1,329 @@
+import { Theme } from "theme.slint";
+import { ChoicePill } from "components.slint";
+import { KeyItem, ModuleItem, ReportItem, ScanItem, ScreenCell } from "types.slint";
+import { HomeView } from "views/home.slint";
+import { WizardView } from "views/wizard.slint";
+import { ScreenTestView } from "views/screen_test.slint";
+import { InputTestView } from "views/input_test.slint";
+import { AvTestView } from "views/av_test.slint";
+import { StressTestView } from "views/stress_test.slint";
+import { PhysicalTestView } from "views/physical_test.slint";
+import { ReportView } from "views/report.slint";
+
+export { Theme, KeyItem, ModuleItem, ReportItem, ScanItem, ScreenCell }
+
+export component AppWindow inherits Window {
+    in-out property <int> view: 0; in-out property <string> language: "vi"; in-out property <string> window-title: "LapCheck";
+    in-out property <string> app-name: "LapCheck"; in-out property <string> app-tagline; in-out property <string> hero-title;
+    in-out property <string> hero-subtitle; in-out property <string> quick-title; in-out property <string> quick-desc;
+    in-out property <string> quick-meta; in-out property <string> full-title; in-out property <string> full-desc;
+    in-out property <string> full-meta; in-out property <string> section-modules-title; in-out property <string> section-modules-hint;
+    in-out property <string> summary-title; in-out property <string> summary-time-caption; in-out property <string> selected-summary;
+    in-out property <string> time-value; in-out property <string> time-unit; in-out property <string> time-friendly;
+    in-out property <string> preset-badge; in-out property <string> active-preset; in-out property <string> stress-title;
+    in-out property <string> stress-hint; in-out property <string> stress-option-1; in-out property <string> stress-option-2;
+    in-out property <string> stress-option-3; in-out property <string> start-label; in-out property <string> start-note;
+    in-out property <string> footer-text; in-out property <string> theme-light; in-out property <string> theme-dark;
+    in-out property <string> lang-vi; in-out property <string> lang-en; in-out property <string> fullscreen-label;
+    in-out property <string> exit-fullscreen-label; in-out property <string> wizard-title; in-out property <string> wizard-subtitle;
+    in-out property <string> wizard-back; in-out property <string> admin-relaunch-label; in-out property <bool> scan-needs-admin: false;
+    in-out property <bool> report-available: false; in-out property <bool> report-has-score: false;
+    in-out property <bool> report-critical: false; in-out property <bool> report-insufficient: false;
+    in-out property <bool> report-mask-on: true; in-out property <bool> report-av-visible: false;
+    in-out property <int> report-coverage-percent: 0;
+    in-out property <string> report-title; in-out property <string> report-subtitle;
+    in-out property <string> report-score-label; in-out property <string> report-score-text;
+    in-out property <string> report-score-unit; in-out property <string> report-worst-label;
+    in-out property <string> report-worst-text; in-out property <string> report-worst-kind;
+    in-out property <string> report-coverage-text; in-out property <string> report-scored-text;
+    in-out property <string> report-score-note; in-out property <string> report-serial-label;
+    in-out property <string> report-serial-text; in-out property <string> report-mask-label;
+    in-out property <string> report-copy-label; in-out property <string> report-png-label;
+    in-out property <string> report-txt-label; in-out property <string> report-back-label;
+    in-out property <string> report-av-label; in-out property <string> report-open-label;
+    in-out property <string> report-modules-label;
+    in-out property <string> report-modules-hint; in-out property <string> report-unchecked-label;
+    in-out property <string> report-unchecked-text; in-out property <string> report-next-label;
+    in-out property <string> report-next-text; in-out property <string> report-feedback;
+    in-out property <[ReportItem]> report-left-items; in-out property <[ReportItem]> report-right-items;
+    in-out property <color> screen-color: #000000; in-out property <string> screen-color-label; in-out property <string> screen-guide;
+    in-out property <bool> screen-has-touch: false; in-out property <string> screen-touch-summary; in-out property <[ScreenCell]> screen-row-1;
+    in-out property <[ScreenCell]> screen-row-2; in-out property <[ScreenCell]> screen-row-3; in-out property <[ScreenCell]> screen-row-4;
+    in-out property <string> screen-next-label; in-out property <string> screen-exit-label; in-out property <string> screen-note-label; in-out property <string> manual-pass-label;
+    in-out property <string> manual-fail-label; in-out property <string> screen-note; in-out property <bool> interactive-available: false;
+    in-out property <bool> screen-manual: false; in-out property <bool> input-manual: false;
+    in-out property <string> stress-run-title; in-out property <string> stress-subtitle; in-out property <string> stress-phase-label;
+    in-out property <string> stress-progress-label; in-out property <string> stress-warning; in-out property <string> stress-exit-label;
+    in-out property <string> stress-continue-label; in-out property <string> stress-stop-label; in-out property <int> stress-progress-percent: 0;
+    in-out property <bool> stress-continue-visible: false; in-out property <bool> stress-stop-visible: false;
+    in-out property <string> stress-cpu-load-title; in-out property <string> stress-cpu-load-value;
+    in-out property <string> stress-cpu-perf-title; in-out property <string> stress-cpu-perf-value;
+    in-out property <string> stress-temp-title; in-out property <string> stress-temp-value;
+    in-out property <string> stress-ram-title; in-out property <string> stress-ram-value;
+    in-out property <string> physical-title; in-out property <string> physical-subtitle; in-out property <string> physical-progress-label;
+    in-out property <string> physical-question-title; in-out property <string> physical-question-hint;
+    in-out property <string> physical-pass-label; in-out property <string> physical-fail-label; in-out property <string> physical-skip-label;
+    in-out property <string> physical-back-label; in-out property <string> physical-exit-label; in-out property <int> physical-question-index: 0;
+    in-out property <string> interactive-label; in-out property <string> input-title; in-out property <string> input-subtitle;
+    in-out property <string> input-progress-summary; in-out property <string> input-last-key; in-out property <string> input-hint;
+    in-out property <string> input-exit-label; in-out property <string> input-save-label; in-out property <string> input-numpad-label;
+    in-out property <bool> input-numpad: false; in-out property <[[KeyItem]]> input-rows; in-out property <string> input-note;
+    in-out property <string> input-touchpad-summary; in-out property <string> av-title; in-out property <string> av-subtitle;
+    in-out property <string> av-exit-label; in-out property <string> av-save-label; in-out property <string> av-speaker-title;
+    in-out property <string> av-speaker-state; in-out property <string> av-speaker-hint; in-out property <string> av-mic-title;
+    in-out property <string> av-mic-state; in-out property <string> av-mic-hint; in-out property <string> av-camera-title;
+    in-out property <string> av-camera-state; in-out property <string> av-camera-hint; in-out property <string> av-camera-open-label;
+    in-out property <string> av-camera-settings-label; in-out property <string> av-left-label; in-out property <string> av-right-label;
+    in-out property <string> av-both-label; in-out property <string> av-correct-side-label; in-out property <string> av-wrong-side-label;
+    in-out property <string> av-record-label; in-out property <string> av-mic-good-label; in-out property <string> av-mic-bad-label;
+    in-out property <string> av-camera-good-label; in-out property <string> av-camera-bad-label; in-out property <string> av-speaker-good-label;
+    in-out property <string> av-speaker-bad-label; in-out property <bool> av-camera-has-preview: false; in-out property <image> av-camera-image;
+    in-out property <bool> av-camera-settings-visible: false; in-out property <int> av-mic-level: 0; in-out property <string> av-note;
+    in-out property <bool> av-auto-running: false;
+    in-out property <[ModuleItem]> left-modules; in-out property <[ModuleItem]> right-modules; in-out property <[ScanItem]> scan-left-items;
+    in-out property <[ScanItem]> scan-right-items; in-out property <string> scan-progress-label; in-out property <int> scan-progress-percent: 0;
+    in-out property <int> total-seconds: 0; in-out property <int> stress-minutes: 2;
+
+    callback module-toggled(string); callback preset-selected(int); callback stress-minutes-changed(int);
+    callback language-changed(int); callback theme-changed(int); callback start-scan();
+    callback relaunch-admin(); callback screen-exit(); callback screen-next(); callback screen-verdict(int);
+    callback manual-action(string);
+    callback input-exit(); callback input-save(); callback av-exit();
+    callback stress-exit(); callback stress-continue(); callback stress-stop();
+    callback physical-exit(); callback physical-back(); callback physical-answer(int);
+    callback av-save(); callback av-play-side(int); callback av-answer(string, int);
+    callback av-start-mic(); callback av-open-camera(); callback av-open-camera-settings();
+    callback open-report(); callback report-back-results(); callback report-toggle-mask(bool);
+    callback report-copy(); callback report-export(int); callback report-check-av();
+
+    title: root.window-title; preferred-width: 1200px; preferred-height: 880px;
+    min-width: 1040px; min-height: 800px; background: Theme.bg;
+    default-font-family: "Segoe UI";
+
+    VerticalLayout {
+        width: root.width; height: root.height; padding-left: 32px;
+        padding-right: 32px; padding-top: 22px; padding-bottom: 14px;
+        spacing: 13px;
+
+        HorizontalLayout {
+            height: 54px; spacing: 12px; cross-axis-alignment: center;
+
+            Image {
+                width: 187px; height: 48px;
+                source: Theme.dark ? @image-url("assets/brand/lapcheck-logo-on-dark.png") : @image-url("assets/brand/lapcheck-logo-primary.png");
+                image-fit: contain;
+                vertical-alignment: center;
+            }
+
+            Rectangle {
+                width: 142px; height: 42px; border-radius: 12px;
+                background: root.full-screen ? Theme.accent : Theme.surface2; border-width: 1px; border-color: root.full-screen ? Theme.accent : Theme.border;
+                Text {
+                    text: root.full-screen ? root.exit-fullscreen-label : root.fullscreen-label; color: root.full-screen ? Theme.accentContrast : Theme.text; font-size: 12px;
+                    font-weight: 700; horizontal-alignment: center; vertical-alignment: center;
+                }
+                TouchArea {
+                    clicked => { root.full-screen = !root.full-screen; }
+                }
+            }
+
+            Rectangle { horizontal-stretch: 1; }
+
+            Rectangle {
+                width: 106px; height: 42px; border-radius: 12px;
+                background: Theme.surface2; border-width: 1px; border-color: Theme.border;
+                HorizontalLayout {
+                    padding: 4px; spacing: 4px;
+                    ChoicePill {
+                        item-width: 45px; label: root.lang-vi; active: root.language == "vi";
+                        clicked => { root.language-changed(0); }
+                    }
+                    ChoicePill {
+                        item-width: 45px; label: root.lang-en; active: root.language == "en";
+                        clicked => { root.language-changed(1); }
+                    }
+                }
+            }
+
+            Rectangle {
+                width: 166px; height: 42px; border-radius: 12px;
+                background: Theme.surface2; border-width: 1px; border-color: Theme.border;
+                HorizontalLayout {
+                    padding: 4px; spacing: 4px;
+                    ChoicePill {
+                        item-width: 74px; label: root.theme-light; active: !Theme.dark;
+                        clicked => { root.theme-changed(0); }
+                    }
+                    ChoicePill {
+                        item-width: 74px; label: root.theme-dark; active: Theme.dark;
+                        clicked => { root.theme-changed(1); }
+                    }
+                }
+            }
+        }
+
+        content-frame := Rectangle {
+            vertical-stretch: 1; background: transparent;
+
+        if root.view == 0 : HomeView {
+            width: content-frame.width; height: content-frame.height; hero-title: root.hero-title;
+            hero-subtitle: root.hero-subtitle; quick-title: root.quick-title; quick-desc: root.quick-desc;
+            quick-meta: root.quick-meta; full-title: root.full-title; full-desc: root.full-desc;
+            full-meta: root.full-meta; active-preset: root.active-preset; section-modules-title: root.section-modules-title;
+            section-modules-hint: root.section-modules-hint; summary-title: root.summary-title; summary-time-caption: root.summary-time-caption;
+            selected-summary: root.selected-summary; time-value: root.time-value; time-unit: root.time-unit;
+            time-friendly: root.time-friendly; preset-badge: root.preset-badge; stress-title: root.stress-title;
+            stress-hint: root.stress-hint; stress-option-1: root.stress-option-1; stress-option-2: root.stress-option-2;
+            stress-option-3: root.stress-option-3; start-label: root.start-label; start-note: root.start-note;
+            total-seconds: root.total-seconds; stress-minutes: root.stress-minutes; left-modules: root.left-modules;
+            right-modules: root.right-modules;
+            module-toggled(id) => { root.module-toggled(id); }
+            preset-selected(preset) => { root.preset-selected(preset); }
+            stress-minutes-changed(minutes) => { root.stress-minutes-changed(minutes); }
+            start-requested => { root.start-scan(); }
+        }
+
+        if root.view == 1 : WizardView {
+            width: content-frame.width; height: content-frame.height; title: root.wizard-title;
+            subtitle: root.wizard-subtitle; back-label: root.wizard-back; progress-label: root.scan-progress-label;
+            progress-percent: root.scan-progress-percent; left-items: root.scan-left-items; right-items: root.scan-right-items;
+            needs-admin: root.scan-needs-admin; admin-label: root.admin-relaunch-label;
+            report-available: root.report-available; report-label: root.report-open-label;
+            relaunch-admin => { root.relaunch-admin(); }
+            manual-action(id) => { root.manual-action(id); }
+            back-requested => { root.view = 0; }
+            report-requested => { root.open-report(); }
+        }
+
+        if root.view == 7 : ReportView {
+            width: content-frame.width; height: content-frame.height;
+            title: root.report-title; subtitle: root.report-subtitle;
+            score-label: root.report-score-label; score-text: root.report-score-text; score-unit: root.report-score-unit;
+            has-score: root.report-has-score; worst-label: root.report-worst-label;
+            worst-text: root.report-worst-text; worst-kind: root.report-worst-kind;
+            coverage-text: root.report-coverage-text; coverage-percent: root.report-coverage-percent;
+            scored-text: root.report-scored-text; score-note: root.report-score-note;
+            critical: root.report-critical; insufficient: root.report-insufficient;
+            serial-label: root.report-serial-label; serial-text: root.report-serial-text;
+            mask-on: root.report-mask-on; mask-label: root.report-mask-label;
+            copy-label: root.report-copy-label; png-label: root.report-png-label;
+            txt-label: root.report-txt-label; back-label: root.report-back-label;
+            av-visible: root.report-av-visible; av-label: root.report-av-label;
+            modules-label: root.report-modules-label; modules-hint: root.report-modules-hint;
+            left-items: root.report-left-items; right-items: root.report-right-items;
+            unchecked-label: root.report-unchecked-label; unchecked-text: root.report-unchecked-text;
+            next-label: root.report-next-label; next-text: root.report-next-text;
+            feedback: root.report-feedback;
+            back-results => { root.report-back-results(); }
+            toggle-mask(value) => { root.report-toggle-mask(value); }
+            copy => { root.report-copy(); }
+            export(kind) => { root.report-export(kind); }
+            check-av => { root.report-check-av(); }
+        }
+        }
+
+        Text {
+            text: root.footer-text; color: Theme.muted; font-size: 10.5px;
+            horizontal-alignment: center;
+        }
+    }
+
+    key-handler := FocusScope {
+        x: 0; y: 0; width: 0;
+        height: 0;
+        key-pressed(event) => {
+            if root.view == 2 && event.text == Key.Escape {
+                root.screen-exit();
+                accept
+            } else if root.view == 3 && event.text == Key.Escape {
+                root.input-exit();
+                accept
+            } else if root.view == 4 && event.text == Key.Escape {
+                root.av-exit();
+                accept
+            } else if root.view == 5 && event.text == Key.Escape {
+                root.stress-exit();
+                accept
+            } else if root.view == 6 && event.text == Key.Escape {
+                root.physical-exit();
+                accept
+            } else {
+                reject
+            }
+        }
+    }
+    forward-focus: key-handler;
+
+    if root.view == 2 : ScreenTestView {
+        x: 0; y: 0; width: root.width;
+        height: root.height; test-color: root.screen-color; auto-label: root.screen-color-label;
+        exit-label: root.screen-exit-label;
+        manual: root.screen-manual; next-label: root.screen-next-label;
+        pass-label: root.manual-pass-label; fail-label: root.manual-fail-label;
+        exit-requested => { root.screen-exit(); }
+        next-requested => { root.screen-next(); }
+        verdict(value) => { root.screen-verdict(value); }
+    }
+
+    if root.view == 3 : InputTestView {
+        x: 0; y: 0; width: root.width;
+        height: root.height; title: root.input-title; subtitle: root.input-subtitle;
+        progress-summary: root.input-progress-summary; last-key: root.input-last-key; hint: root.input-hint;
+        exit-label: root.input-exit-label; rows: root.input-rows;
+        manual: root.input-manual; finish-label: root.input-save-label;
+        exit-requested => { root.input-exit(); }
+        finish-requested => { root.input-save(); }
+    }
+
+    if root.view == 4 : AvTestView {
+        x: 0; y: 0; width: root.width;
+        height: root.height; title: root.av-title; subtitle: root.av-subtitle;
+        exit-label: root.av-exit-label; save-label: root.av-save-label; speaker-title: root.av-speaker-title;
+        speaker-state: root.av-speaker-state; speaker-hint: root.av-speaker-hint; mic-title: root.av-mic-title;
+        mic-state: root.av-mic-state; mic-hint: root.av-mic-hint; camera-title: root.av-camera-title;
+        camera-state: root.av-camera-state; camera-hint: root.av-camera-hint; camera-open-label: root.av-camera-open-label;
+        camera-settings-label: root.av-camera-settings-label; left-label: root.av-left-label; right-label: root.av-right-label;
+        both-label: root.av-both-label; correct-side-label: root.av-correct-side-label; wrong-side-label: root.av-wrong-side-label;
+        record-label: root.av-record-label; mic-good-label: root.av-mic-good-label; mic-bad-label: root.av-mic-bad-label;
+        camera-good-label: root.av-camera-good-label; camera-bad-label: root.av-camera-bad-label; speaker-good-label: root.av-speaker-good-label;
+        speaker-bad-label: root.av-speaker-bad-label; camera-has-preview: root.av-camera-has-preview; camera-image: root.av-camera-image;
+        camera-settings-visible: root.av-camera-settings-visible; mic-level: root.av-mic-level;
+        auto-running: root.av-auto-running;
+        note <=> root.av-note;
+        exit-requested => { root.av-exit(); }
+        save-requested => { root.av-save(); }
+        play-side(side) => { root.av-play-side(side); }
+        answer(kind, value) => { root.av-answer(kind, value); }
+        start-mic => { root.av-start-mic(); }
+        open-camera => { root.av-open-camera(); }
+        open-camera-settings => { root.av-open-camera-settings(); }
+    }
+
+    if root.view == 5 : StressTestView {
+        x: 0; y: 0; width: root.width; height: root.height;
+        title: root.stress-run-title; subtitle: root.stress-subtitle; phase-label: root.stress-phase-label;
+        progress-label: root.stress-progress-label; warning: root.stress-warning; exit-label: root.stress-exit-label;
+        continue-label: root.stress-continue-label; stop-label: root.stress-stop-label;
+        cpu-load-title: root.stress-cpu-load-title; cpu-load-value: root.stress-cpu-load-value;
+        cpu-perf-title: root.stress-cpu-perf-title; cpu-perf-value: root.stress-cpu-perf-value;
+        temp-title: root.stress-temp-title; temp-value: root.stress-temp-value;
+        ram-title: root.stress-ram-title; ram-value: root.stress-ram-value;
+        continue-visible: root.stress-continue-visible; stop-visible: root.stress-stop-visible;
+        progress-percent: root.stress-progress-percent;
+        exit-requested => { root.stress-exit(); }
+        continue-requested => { root.stress-continue(); }
+        stop-requested => { root.stress-stop(); }
+    }
+
+    if root.view == 6 : PhysicalTestView {
+        x: 0; y: 0; width: root.width; height: root.height;
+        title: root.physical-title; subtitle: root.physical-subtitle; progress-label: root.physical-progress-label;
+        question-title: root.physical-question-title; question-hint: root.physical-question-hint;
+        pass-label: root.physical-pass-label; fail-label: root.physical-fail-label; skip-label: root.physical-skip-label;
+        back-label: root.physical-back-label; exit-label: root.physical-exit-label; question-index: root.physical-question-index;
+        exit-requested => { root.physical-exit(); }
+        back-requested => { root.physical-back(); }
+        answer(value) => { root.physical-answer(value); }
+    }
+
+}

@@ -1,0 +1,39 @@
+export struct ModuleItem {
+    id: string,
+    title: string,
+    subtitle: string,
+    kind: string,
+    monogram: string,
+    time-label: string,
+    selected: bool,
+}
+
+export struct ScanItem {
+    id: string,
+    title: string,
+    status-text: string,
+    status-kind: string,
+    detail: string,
+    actionable: bool,
+    action-label: string,
+}
+
+export struct ScreenCell {
+    index: int,
+    touched: bool,
+}
+
+export struct KeyItem {
+    id: string,
+    label: string,
+    state: string,
+    span: int,
+}
+
+export struct ReportItem {
+    id: string,
+    title: string,
+    status-text: string,
+    status-kind: string,
+    short: string,
+}

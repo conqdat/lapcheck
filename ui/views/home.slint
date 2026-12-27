@@ -1,0 +1,202 @@
+import { Theme } from "../theme.slint";
+import { ActionButton, ChoicePill, ModuleCard, PresetCard } from "../components.slint";
+import { ModuleItem } from "../types.slint";
+
+export component HomeView inherits VerticalLayout {
+    in property <string> hero-title;
+    in property <string> hero-subtitle;
+    in property <string> quick-title;
+    in property <string> quick-desc;
+    in property <string> quick-meta;
+    in property <string> full-title;
+    in property <string> full-desc;
+    in property <string> full-meta;
+    in property <string> active-preset;
+    in property <string> section-modules-title;
+    in property <string> section-modules-hint;
+    in property <string> summary-title;
+    in property <string> summary-time-caption;
+    in property <string> selected-summary;
+    in property <string> time-value;
+    in property <string> time-unit;
+    in property <string> time-friendly;
+    in property <string> preset-badge;
+    in property <string> stress-title;
+    in property <string> stress-hint;
+    in property <string> stress-option-1;
+    in property <string> stress-option-2;
+    in property <string> stress-option-3;
+    in property <string> start-label;
+    in property <string> start-note;
+    in property <int> total-seconds;
+    in property <int> stress-minutes;
+    in property <[ModuleItem]> left-modules;
+    in property <[ModuleItem]> right-modules;
+
+    callback module-toggled(string);
+    callback preset-selected(int);
+    callback stress-minutes-changed(int);
+    callback start-requested();
+
+    spacing: 13px;
+
+    VerticalLayout {
+        spacing: 3px;
+        height: 60px;
+        alignment: start;
+        Text { text: root.hero-title; color: Theme.text; font-size: 28px; font-weight: 800; }
+        Text { text: root.hero-subtitle; color: Theme.muted; font-size: 13px; }
+    }
+
+    HorizontalLayout {
+        height: 104px;
+        spacing: 12px;
+        PresetCard {
+            horizontal-stretch: 1;
+            title: root.quick-title;
+            description: root.quick-desc;
+            meta: root.quick-meta;
+            mark: "Q";
+            active: root.active-preset == "quick";
+            clicked => { root.preset-selected(0); }
+        }
+        PresetCard {
+            horizontal-stretch: 1;
+            title: root.full-title;
+            description: root.full-desc;
+            meta: root.full-meta;
+            mark: "F";
+            active: root.active-preset == "full";
+            clicked => { root.preset-selected(1); }
+        }
+    }
+
+    HorizontalLayout {
+        vertical-stretch: 1;
+        spacing: 18px;
+
+        VerticalLayout {
+            horizontal-stretch: 1;
+            spacing: 9px;
+            HorizontalLayout {
+                height: 25px;
+                spacing: 10px;
+                cross-axis-alignment: center;
+                Text { text: root.section-modules-title; color: Theme.text; font-size: 16px; font-weight: 700; }
+                Text { text: root.section-modules-hint; color: Theme.muted; font-size: 11.5px; }
+            }
+
+            HorizontalLayout {
+                spacing: 10px;
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    spacing: 10px;
+                    for module in root.left-modules : ModuleCard {
+                        title: module.title;
+                        subtitle: module.subtitle;
+                        kind: module.kind;
+                        monogram: module.monogram;
+                        time-label: module.time-label;
+                        selected: module.selected;
+                        toggled => { root.module-toggled(module.id); }
+                    }
+                }
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    spacing: 10px;
+                    for module in root.right-modules : ModuleCard {
+                        title: module.title;
+                        subtitle: module.subtitle;
+                        kind: module.kind;
+                        monogram: module.monogram;
+                        time-label: module.time-label;
+                        selected: module.selected;
+                        toggled => { root.module-toggled(module.id); }
+                    }
+                }
+            }
+        }
+
+        Rectangle {
+            width: 312px;
+            border-radius: 16px;
+            background: Theme.surface;
+            border-width: 1px;
+            border-color: Theme.border;
+
+            VerticalLayout {
+                padding: 18px;
+                spacing: 8px;
+
+                HorizontalLayout {
+                    spacing: 8px;
+                    cross-axis-alignment: center;
+                    Text {
+                        text: root.summary-title;
+                        color: Theme.text;
+                        font-size: 15px;
+                        font-weight: 700;
+                        horizontal-stretch: 1;
+                    }
+                    Rectangle {
+                        width: 86px;
+                        height: 25px;
+                        border-radius: 13px;
+                        background: Theme.accentSoft;
+                        Text {
+                            text: root.preset-badge;
+                            color: Theme.accent;
+                            font-size: 11px;
+                            font-weight: 700;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+
+                Text { text: root.summary-time-caption; color: Theme.muted; font-size: 12px; }
+                HorizontalLayout {
+                    spacing: 6px;
+                    alignment: start;
+                    Text { text: root.time-value; color: Theme.text; font-size: 46px; font-weight: 800; }
+                    Text { text: root.time-unit; color: Theme.muted; font-size: 15px; font-weight: 600; vertical-alignment: bottom; }
+                }
+                Text { text: root.time-friendly; color: Theme.accent; font-size: 13px; font-weight: 600; }
+                Rectangle { height: 1px; background: Theme.border; }
+                Text { text: root.selected-summary; color: Theme.text; font-size: 12.5px; font-weight: 600; }
+                Rectangle { height: 1px; background: Theme.border; }
+                Text { text: root.stress-title; color: Theme.text; font-size: 12.5px; font-weight: 700; }
+                HorizontalLayout {
+                    spacing: 6px;
+                    height: 34px;
+                    ChoicePill {
+                        item-width: 84px;
+                        label: root.stress-option-1;
+                        active: root.stress-minutes == 1;
+                        clicked => { root.stress-minutes-changed(1); }
+                    }
+                    ChoicePill {
+                        item-width: 84px;
+                        label: root.stress-option-2;
+                        active: root.stress-minutes == 2;
+                        clicked => { root.stress-minutes-changed(2); }
+                    }
+                    ChoicePill {
+                        item-width: 84px;
+                        label: root.stress-option-3;
+                        active: root.stress-minutes == 3;
+                        clicked => { root.stress-minutes-changed(3); }
+                    }
+                }
+                Text { text: root.stress-hint; color: Theme.muted; font-size: 10.5px; wrap: word-wrap; }
+                Rectangle { height: 1px; background: Theme.border; }
+                ActionButton {
+                    label: root.start-label;
+                    enabled: root.total-seconds > 0;
+                    clicked => { root.start-requested(); }
+                }
+                Text { text: root.start-note; color: Theme.muted; font-size: 10.5px; wrap: word-wrap; }
+            }
+        }
+    }
+}

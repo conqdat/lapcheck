@@ -1,0 +1,29 @@
+{
+  "battery": {
+    "pass_min_percent": 80.0,
+    "warning_min_percent": 60.0
+  },
+  "storage_health": {
+    "pass_min_percent": 80.0,
+    "warning_min_percent": 50.0
+  },
+  "stress_performance": {
+    "pass_min_percent": 90.0,
+    "warning_min_percent": 60.0
+  },
+  "media_errors_warn_above": 0,
+  "min_scored_modules": 3,
+  "critical_cap": 4.0,
+  "max_score": 10.0,
+  "weights": {
+    "system": 2.0,
+    "battery": 2.0,
+    "storage": 2.0,
+    "devices": 1.0,
+    "screen": 2.0,
+    "input": 2.0,
+    "av": 1.0,
+    "stress": 1.5,
+    "ports": 1.5
+  }
+}

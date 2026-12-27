@@ -1,0 +1,115 @@
+import { Theme } from "../theme.slint";
+import { ActionButton } from "../components.slint";
+
+component MetricCard inherits Rectangle {
+    in property <string> title;
+    in property <string> value;
+    height: 76px;
+    border-radius: 12px;
+    background: Theme.surface;
+    border-width: 1px;
+    border-color: Theme.border;
+    VerticalLayout {
+        padding: 12px;
+        spacing: 4px;
+        alignment: center;
+        Text { text: root.title; color: Theme.muted; font-size: 11px; font-weight: 700; }
+        Text { text: root.value; color: Theme.text; font-size: 17px; font-weight: 800; overflow: elide; }
+    }
+}
+
+export component StressTestView inherits Rectangle {
+    in property <string> title;
+    in property <string> subtitle;
+    in property <string> phase-label;
+    in property <string> progress-label;
+    in property <string> warning;
+    in property <string> exit-label;
+    in property <string> continue-label;
+    in property <string> stop-label;
+    in property <string> cpu-load-title;
+    in property <string> cpu-load-value;
+    in property <string> cpu-perf-title;
+    in property <string> cpu-perf-value;
+    in property <string> temp-title;
+    in property <string> temp-value;
+    in property <string> ram-title;
+    in property <string> ram-value;
+    in property <bool> continue-visible;
+    in property <bool> stop-visible;
+    in property <int> progress-percent: 0;
+
+    callback exit-requested();
+    callback continue-requested();
+    callback stop-requested();
+
+    background: Theme.bg;
+
+    VerticalLayout {
+        padding: 22px;
+        spacing: 12px;
+        alignment: start;
+
+        HorizontalLayout {
+            height: 46px;
+            spacing: 12px;
+            cross-axis-alignment: center;
+            ActionButton { width: 150px; label: root.exit-label; secondary: true; clicked => { root.exit-requested(); } }
+            Text { text: root.title; color: Theme.text; font-size: 27px; font-weight: 800; horizontal-stretch: 1; }
+        }
+
+        Text { text: root.subtitle; color: Theme.muted; font-size: 12px; wrap: word-wrap; }
+
+        Rectangle {
+            height: 58px;
+            border-radius: 12px;
+            background: Theme.surface;
+            border-width: 1px;
+            border-color: Theme.border;
+            VerticalLayout {
+                padding: 10px;
+                spacing: 7px;
+                HorizontalLayout {
+                    Text { text: root.phase-label; color: Theme.accent; font-size: 14px; font-weight: 800; horizontal-stretch: 1; }
+                    Text { text: root.progress-label; color: Theme.text; font-size: 12px; font-weight: 600; }
+                }
+                Rectangle {
+                    height: 8px; border-radius: 4px; background: Theme.surface2;
+                    Rectangle {
+                        height: parent.height;
+                        width: (parent.width * root.progress-percent) / 100;
+                        border-radius: 4px;
+                        background: Theme.accent;
+                    }
+                }
+            }
+        }
+
+        HorizontalLayout {
+            height: 76px;
+            spacing: 10px;
+            MetricCard { horizontal-stretch: 1; title: root.cpu-load-title; value: root.cpu-load-value; }
+            MetricCard { horizontal-stretch: 1; title: root.cpu-perf-title; value: root.cpu-perf-value; }
+            MetricCard { horizontal-stretch: 1; title: root.temp-title; value: root.temp-value; }
+            MetricCard { horizontal-stretch: 1; title: root.ram-title; value: root.ram-value; }
+        }
+
+        Text { text: root.warning; color: Theme.warning; font-size: 12px; wrap: word-wrap; }
+
+        HorizontalLayout {
+            height: 46px;
+            spacing: 12px;
+            alignment: end;
+            if root.continue-visible : ActionButton {
+                width: 250px;
+                label: root.continue-label;
+                clicked => { root.continue-requested(); }
+            }
+            if root.stop-visible : ActionButton {
+                width: 190px;
+                label: root.stop-label;
+                clicked => { root.stop-requested(); }
+            }
+        }
+    }
+}

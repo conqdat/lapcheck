@@ -1,0 +1,67 @@
+import { Theme } from "../theme.slint";
+import { ActionButton } from "../components.slint";
+
+export component ScreenTestView inherits Rectangle {
+    in property <color> test-color;
+    in property <string> auto-label;
+    in property <string> exit-label;
+    in property <bool> manual;
+    in property <string> next-label;
+    in property <string> pass-label;
+    in property <string> fail-label;
+
+    callback exit-requested();
+    callback next-requested();
+    callback verdict(int);
+
+    background: root.test-color;
+
+    Rectangle {
+        x: 18px;
+        y: 18px;
+        height: 36px;
+        border-radius: 18px;
+        background: Theme.surface;
+        border-width: 1px;
+        border-color: Theme.border;
+        HorizontalLayout {
+            padding-left: 16px;
+            padding-right: 16px;
+            Text {
+                text: root.auto-label;
+                color: Theme.text;
+                font-size: 13px;
+                font-weight: 700;
+                vertical-alignment: center;
+            }
+        }
+    }
+
+    ActionButton {
+        x: parent.width - 150px;
+        y: 18px;
+        width: 132px;
+        label: root.exit-label;
+        secondary: true;
+        clicked => { root.exit-requested(); }
+    }
+
+    if root.manual : ActionButton {
+        x: parent.width - 292px;
+        y: 18px;
+        width: 132px;
+        label: root.next-label;
+        secondary: true;
+        clicked => { root.next-requested(); }
+    }
+
+    if root.manual : HorizontalLayout {
+        x: (root.width - 360px) / 2;
+        y: root.height - 64px;
+        width: 360px;
+        height: 46px;
+        spacing: 10px;
+        ActionButton { horizontal-stretch: 1; label: root.pass-label; clicked => { root.verdict(1); } }
+        ActionButton { horizontal-stretch: 1; label: root.fail-label; secondary: true; clicked => { root.verdict(0); } }
+    }
+}

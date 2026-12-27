@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest a focused improvement or new inspection capability.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        LapCheck is offline-first and user-confirmed for subjective checks. Requests that add telemetry, auto-pass AV, or upload data will not be accepted.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or user need
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed improvement
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    attributes:
+      label: Fit with the project
+      options:
+        - label: This keeps LapCheck offline and respects the privacy model.
+          required: true
+        - label: This does not auto-pass results that need user confirmation.
+          required: true

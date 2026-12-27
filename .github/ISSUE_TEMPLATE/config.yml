@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/conqdat/lapcheck/security/advisories/new
+    about: Report vulnerabilities privately. Do not post sensitive details in a public issue.
+  - name: Questions and ideas
+    url: https://github.com/conqdat/lapcheck/discussions
+    about: Ask a question or discuss an idea with the community.

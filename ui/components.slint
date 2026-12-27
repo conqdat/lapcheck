@@ -1,0 +1,284 @@
+import { Theme } from "theme.slint";
+
+export component ChoicePill inherits Rectangle {
+    in property <string> label;
+    in property <bool> active;
+    in property <length> item-width: 56px;
+    callback clicked();
+
+    width: item-width;
+    height: 32px;
+    border-radius: 9px;
+    background: active ? Theme.accent : transparent;
+
+    Text {
+        text: root.label;
+        color: root.active ? Theme.accentContrast : Theme.muted;
+        font-size: 12px;
+        font-weight: 700;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+
+    TouchArea {
+        clicked => { root.clicked(); }
+    }
+}
+
+export component PresetCard inherits Rectangle {
+    in property <string> title;
+    in property <string> description;
+    in property <string> meta;
+    in property <string> mark;
+    in property <bool> active;
+    callback clicked();
+
+    height: 104px;
+    border-radius: 16px;
+    background: active ? Theme.accentSoft : Theme.surface;
+    border-width: 1px;
+    border-color: active ? Theme.accent : Theme.border;
+
+    HorizontalLayout {
+        padding: 16px;
+        spacing: 12px;
+        cross-axis-alignment: center;
+
+        Rectangle {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: active ? Theme.accent : Theme.surface2;
+
+            Text {
+                text: root.mark;
+                color: root.active ? Theme.accentContrast : Theme.text;
+                font-size: 15px;
+                font-weight: 800;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+
+        VerticalLayout {
+            horizontal-stretch: 1;
+            spacing: 3px;
+            alignment: center;
+
+            Text {
+                text: root.title;
+                color: Theme.text;
+                font-size: 16px;
+                font-weight: 700;
+            }
+            Text {
+                text: root.description;
+                color: Theme.muted;
+                font-size: 12px;
+                overflow: elide;
+            }
+            Text {
+                text: root.meta;
+                color: root.active ? Theme.accent : Theme.muted;
+                font-size: 12px;
+                font-weight: 600;
+            }
+        }
+
+        if root.active : Text {
+            text: "✓";
+            color: Theme.accent;
+            font-size: 21px;
+            font-weight: 800;
+            vertical-alignment: center;
+        }
+    }
+
+    TouchArea {
+        clicked => { root.clicked(); }
+    }
+}
+
+export component ModuleCard inherits Rectangle {
+    in property <string> title;
+    in property <string> subtitle;
+    in property <string> kind;
+    in property <string> monogram;
+    in property <string> time-label;
+    in property <bool> selected;
+    callback toggled();
+
+    height: 82px;
+    border-radius: 14px;
+    background: selected ? Theme.accentSoft : Theme.surface;
+    border-width: 1px;
+    border-color: selected ? Theme.accent : Theme.border;
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        padding-top: 9px;
+        padding-bottom: 9px;
+        spacing: 10px;
+        cross-axis-alignment: center;
+
+        Rectangle {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: selected ? Theme.accent : Theme.surface2;
+
+            Text {
+                text: root.selected ? "✓" : root.monogram;
+                color: root.selected ? Theme.accentContrast : Theme.text;
+                font-size: root.selected ? 18px : 10px;
+                font-weight: 800;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+
+        VerticalLayout {
+            horizontal-stretch: 1;
+            spacing: 2px;
+            alignment: center;
+
+            Text {
+                text: root.title;
+                color: Theme.text;
+                font-size: 14px;
+                font-weight: 700;
+                overflow: elide;
+            }
+            Text {
+                text: root.subtitle;
+                color: Theme.muted;
+                font-size: 11px;
+                overflow: elide;
+            }
+            HorizontalLayout {
+                spacing: 6px;
+                Text {
+                    text: root.kind;
+                    color: root.selected ? Theme.accent : Theme.muted;
+                    font-size: 10.5px;
+                    font-weight: 600;
+                }
+                Text {
+                    text: root.time-label;
+                    color: Theme.muted;
+                    font-size: 10.5px;
+                }
+            }
+        }
+    }
+
+    TouchArea {
+        clicked => { root.toggled(); }
+    }
+}
+
+export component ActionButton inherits Rectangle {
+    in property <string> label;
+    in property <bool> enabled: true;
+    in property <bool> secondary: false;
+    callback clicked();
+
+    height: 46px;
+    border-radius: 12px;
+    border-width: secondary ? 1px : 0px;
+    border-color: Theme.border;
+    background: !enabled ? Theme.surface2 : (secondary ? Theme.surface2 : Theme.accent);
+
+    Text {
+        text: root.label;
+        color: !root.enabled ? Theme.muted : (root.secondary ? Theme.text : Theme.accentContrast);
+        font-size: 14px;
+        font-weight: 700;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+
+    TouchArea {
+        clicked => {
+            if (root.enabled) { root.clicked(); }
+        }
+    }
+}
+
+export component ScanResultCard inherits Rectangle {
+    in property <string> title;
+    in property <string> status-text;
+    in property <string> status-kind;
+    in property <string> detail;
+    in property <bool> actionable;
+    in property <string> action-label;
+    callback clicked();
+
+    property <bool> is-success: status-kind == "ok" || status-kind == "running";
+    property <bool> is-warn: status-kind == "warning" || status-kind == "needs_admin";
+    property <bool> is-danger: status-kind == "critical" || status-kind == "locked" || status-kind == "error";
+
+    height: 94px;
+    border-radius: 14px;
+    background: Theme.surface;
+    border-width: 1px;
+    border-color: root.actionable ? Theme.accent : (is-danger ? Theme.danger : (is-warn ? Theme.warning : Theme.border));
+
+    VerticalLayout {
+        padding: 10px;
+        spacing: 3px;
+
+        HorizontalLayout {
+            height: 22px;
+            spacing: 8px;
+            cross-axis-alignment: center;
+            Text {
+                text: root.title;
+                color: Theme.text;
+                font-size: 13px;
+                font-weight: 700;
+                horizontal-stretch: 1;
+                overflow: elide;
+            }
+            if root.actionable : Rectangle {
+                width: 196px;
+                height: 24px;
+                border-radius: 12px;
+                background: Theme.accent;
+                Text {
+                    text: root.action-label;
+                    color: Theme.accentContrast;
+                    font-size: 11px;
+                    font-weight: 700;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+                TouchArea { clicked => { root.clicked(); } }
+            }
+            if !root.actionable : Rectangle {
+                width: 154px;
+                height: 21px;
+                border-radius: 11px;
+                background: is-success ? Theme.accentSoft : (is-warn ? Theme.warningSoft : (is-danger ? Theme.dangerSoft : Theme.surface2));
+                Text {
+                    text: root.status-text;
+                    color: is-success ? Theme.accent : (is-warn ? Theme.warning : (is-danger ? Theme.danger : Theme.muted));
+                    font-size: 10px;
+                    font-weight: 700;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+        }
+
+        Text {
+            text: root.detail;
+            color: Theme.muted;
+            font-size: 10.5px;
+            wrap: no-wrap;
+            overflow: elide;
+        }
+    }
+
+}

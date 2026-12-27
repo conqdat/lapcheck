@@ -1,0 +1,193 @@
+import { Theme } from "../theme.slint";
+import { ActionButton } from "../components.slint";
+
+export component AvTestView inherits Rectangle {
+    in property <string> title;
+    in property <string> subtitle;
+    in property <string> exit-label;
+    in property <string> save-label;
+    in property <string> speaker-title;
+    in property <string> speaker-state;
+    in property <string> speaker-hint;
+    in property <string> mic-title;
+    in property <string> mic-state;
+    in property <string> mic-hint;
+    in property <string> camera-title;
+    in property <string> camera-state;
+    in property <string> camera-hint;
+    in property <string> camera-open-label;
+    in property <string> camera-settings-label;
+    in property <string> left-label;
+    in property <string> right-label;
+    in property <string> both-label;
+    in property <string> correct-side-label;
+    in property <string> wrong-side-label;
+    in property <string> record-label;
+    in property <string> mic-good-label;
+    in property <string> mic-bad-label;
+    in property <string> camera-good-label;
+    in property <string> camera-bad-label;
+    in property <string> speaker-good-label;
+    in property <string> speaker-bad-label;
+    in property <bool> camera-has-preview;
+    in property <image> camera-image;
+    in property <bool> camera-settings-visible;
+    in property <int> mic-level;
+    in property <bool> auto-running: false;
+    in-out property <string> note;
+
+    callback exit-requested();
+    callback save-requested();
+    callback play-side(int);
+    callback answer(string, int);
+    callback start-mic();
+    callback open-camera();
+    callback open-camera-settings();
+
+    background: Theme.bg;
+
+    VerticalLayout {
+        width: parent.width;
+        height: parent.height;
+        padding: 22px;
+        spacing: 9px;
+
+        HorizontalLayout {
+            height: 46px;
+            spacing: 12px;
+            cross-axis-alignment: center;
+            ActionButton {
+                width: 150px;
+                label: root.exit-label;
+                secondary: true;
+                clicked => { root.exit-requested(); }
+            }
+            Text {
+                text: root.title;
+                color: Theme.text;
+                font-size: 27px;
+                font-weight: 800;
+                horizontal-stretch: 1;
+            }
+            ActionButton {
+                width: 214px;
+                label: root.save-label;
+                enabled: !root.auto-running;
+                clicked => { root.save-requested(); }
+            }
+        }
+
+        Text { text: root.subtitle; color: Theme.muted; font-size: 12px; }
+
+        HorizontalLayout {
+            vertical-stretch: 1;
+            spacing: 12px;
+
+            Rectangle {
+                horizontal-stretch: 1;
+                border-radius: 14px;
+                background: Theme.surface;
+                border-width: 1px;
+                border-color: Theme.border;
+                VerticalLayout {
+                    padding: 13px;
+                    spacing: 8px;
+                    alignment: start;
+                    Text { text: root.speaker-title; color: Theme.text; font-size: 17px; font-weight: 800; }
+                    Text { text: root.speaker-state; color: Theme.accent; font-size: 12px; font-weight: 700; }
+                    Text { text: root.speaker-hint; color: Theme.muted; font-size: 11px; wrap: word-wrap; }
+                    HorizontalLayout {
+                        spacing: 6px;
+                        ActionButton { width: 98px; label: root.left-label; enabled: !root.auto-running; clicked => { root.play-side(0); } }
+                        ActionButton { width: 98px; label: root.right-label; enabled: !root.auto-running; clicked => { root.play-side(1); } }
+                        ActionButton { width: 116px; label: root.both-label; enabled: !root.auto-running; clicked => { root.play-side(2); } }
+                    }
+                    HorizontalLayout {
+                        spacing: 8px;
+                        ActionButton { width: 154px; label: root.speaker-good-label; secondary: true; enabled: !root.auto-running; clicked => { root.answer("speaker", 1); } }
+                        ActionButton { width: 154px; label: root.speaker-bad-label; secondary: true; enabled: !root.auto-running; clicked => { root.answer("speaker", 0); } }
+                    }
+                }
+            }
+
+            Rectangle {
+                horizontal-stretch: 1;
+                border-radius: 14px;
+                background: Theme.surface;
+                border-width: 1px;
+                border-color: Theme.border;
+                VerticalLayout {
+                    padding: 13px;
+                    spacing: 8px;
+                    alignment: start;
+                    Text { text: root.mic-title; color: Theme.text; font-size: 17px; font-weight: 800; }
+                    Text { text: root.mic-state; color: Theme.accent; font-size: 12px; font-weight: 700; }
+                    Text { text: root.mic-hint; color: Theme.muted; font-size: 11px; wrap: word-wrap; }
+                    ActionButton { label: root.record-label; enabled: !root.auto-running; clicked => { root.start-mic(); } }
+                    Rectangle {
+                        height: 9px;
+                        border-radius: 5px;
+                        background: Theme.surface2;
+                        Rectangle {
+                            height: parent.height;
+                            width: (parent.width * root.mic-level) / 100;
+                            border-radius: 5px;
+                            background: Theme.accent;
+                        }
+                    }
+                    HorizontalLayout {
+                        spacing: 8px;
+                        ActionButton { width: 154px; label: root.mic-good-label; secondary: true; enabled: !root.auto-running; clicked => { root.answer("mic", 1); } }
+                        ActionButton { width: 154px; label: root.mic-bad-label; secondary: true; enabled: !root.auto-running; clicked => { root.answer("mic", 0); } }
+                    }
+                }
+            }
+
+            Rectangle {
+                horizontal-stretch: 1;
+                border-radius: 14px;
+                background: Theme.surface;
+                border-width: 1px;
+                border-color: Theme.border;
+                VerticalLayout {
+                    padding: 13px;
+                    spacing: 8px;
+                    alignment: start;
+                    Text { text: root.camera-title; color: Theme.text; font-size: 17px; font-weight: 800; }
+                    Text { text: root.camera-state; color: Theme.accent; font-size: 12px; font-weight: 700; }
+                    if root.camera-has-preview : Image {
+                        source: root.camera-image;
+                        height: 174px;
+                        image-fit: contain;
+                    }
+                    Text { text: root.camera-hint; color: Theme.muted; font-size: 11px; wrap: word-wrap; }
+                    if root.camera-settings-visible : ActionButton {
+                        label: root.camera-settings-label;
+                        secondary: true;
+                        clicked => { root.open-camera-settings(); }
+                    }
+                    ActionButton { width: 160px; label: root.camera-open-label; enabled: !root.auto-running; clicked => { root.open-camera(); } }
+                    HorizontalLayout {
+                        spacing: 8px;
+                        ActionButton { width: 154px; label: root.camera-good-label; secondary: true; enabled: !root.auto-running; clicked => { root.answer("camera", 1); } }
+                        ActionButton { width: 154px; label: root.camera-bad-label; secondary: true; enabled: !root.auto-running; clicked => { root.answer("camera", 0); } }
+                    }
+                }
+            }
+        }
+
+        Rectangle {
+            height: 34px;
+            border-radius: 8px;
+            background: Theme.surface;
+            border-width: 1px;
+            border-color: Theme.border;
+            TextInput {
+                text <=> root.note;
+                color: Theme.text;
+                font-size: 12px;
+                horizontal-alignment: left;
+            }
+        }
+    }
+}
