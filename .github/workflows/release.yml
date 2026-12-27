@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -65,5 +65,10 @@ jobs:
             (Get-Item "dist\LapCheck-v$($tag.TrimStart('v'))-windows-x64-portable.zip").FullName,
             (Get-Item "dist\SHA256SUMS.txt").FullName
           ) + @(Get-ChildItem "docs\media" -File | ForEach-Object { $_.FullName })
-          & gh release create $tag @assets --repo $env:GITHUB_REPOSITORY --title "LapCheck $tag" --generate-notes --verify-tag
+          $notes = "docs\release-notes\$tag.md"
+          if (Test-Path $notes) {
+            & gh release create $tag @assets --repo $env:GITHUB_REPOSITORY --title "LapCheck $tag" --notes-file $notes --verify-tag
+          } else {
+            & gh release create $tag @assets --repo $env:GITHUB_REPOSITORY --title "LapCheck $tag" --generate-notes --verify-tag
+          }
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
